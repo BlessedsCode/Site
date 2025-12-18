@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виктор Сергеевич - Частный детектив в Тюмени | Конфиденциально и профессионально</title>
+    <meta name="description" content="Частный детектив Виктор Сергеевич. Выявление измены, поиск людей, сбор досье. Полная конфиденциальность. Опыт и гарантии. +7 (982) 941-23-72">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0a0e27;
+            --dark-surface: #141b2d;
+            --dark-card: #1a2332;
+            --gold: #d4af37;
+            --gold-dark: #b8941f;
+            --text-light: #e8eaf6;
+            --text-muted: #9fa8da;
+            --accent-blue: #3949ab;
+            --accent-cyan: #00acc1;
+            --danger: #ef5350;
+            --success: #66bb6a;
+            --warning: #ffa726;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--dark-bg);
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .header-phone {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .header-phone:hover {
+            color: var(--text-light);
+            transform: scale(1.05);
+        }
+
+        .cta-header {
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .cta-header:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--dark-surface);
+            margin-top: 80px;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--gold);
+        }
+
+        .nav a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, rgba(20, 27, 45, 0.95), rgba(10, 14, 39, 0.95)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%230a0e27" width="1200" height="600"/><path fill="%23d4af37" opacity="0.03" d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            padding: 120px 2rem 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.05));
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-features {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            min-width: 50px;
+        }
+
+        .feature-text h3 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 2rem;
+        }
+
+        .section-alt {
+            background: var(--dark-surface);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--accent-cyan));
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Price Table */
+        .price-table-modern {
+            background: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .price-row {
+            display: grid;
+            grid-template-columns: 2fr 3fr 1fr;
+            gap: 2rem;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s;
+        }
+
+        .price-row:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .price-row-header {
+            background: var(--dark-surface);
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .price-name {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .price-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .price-amount {
+            color: var(--gold);
+            font-weight: bold;
+            text-align: right;
+            font-size: 1.1rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--dark-card), var(--dark-surface));
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background: rgba(255, 167, 38, 0.1);
+            border-color: var(--warning);
+        }
+
+        .alert-warning h3 {
+            color: var(--warning);
+        }
+
+        .alert-danger {
+            background: rgba(239, 83, 80, 0.1);
+            border-color: var(--danger);
+        }
+
+        .alert-danger h3 {
+            color: var(--danger);
+        }
+
+        .alert-success {
+            background: rgba(102, 187, 106, 0.1);
+            border-color: var(--success);
+        }
+
+        .alert-success h3 {
+            color: var(--success);
+        }
+
+        .alert ul {
+            margin: 1rem 0 0 1.5rem;
+        }
+
+        .alert li {
+            margin: 0.5rem 0;
+            color: var(--text-light);
+        }
+
+        /* Advantages */
+        .advantages-modern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .advantage-modern {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(57, 73, 171, 0.3);
+            transition: all 0.3s;
+        }
+
+        .advantage-modern:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(57, 73, 171, 0.5);
+        }
+
+        /* Guarantees */
+        .guarantees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .guarantee-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--dark-card);
+            border-radius: 10px;
+            border: 1px solid rgba(102, 187, 106, 0.2);
+        }
+
+        .guarantee-icon {
+            font-size: 2rem;
+            color: var(--success);
+            min-width: 40px;
+        }
+
+        .guarantee-text {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        /* Contact Section */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--dark-card), var(--dark-surface));
+            padding: 4rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .contact-hero h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .contact-hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-phone-large {
+            font-size: 3rem;
+            color: var(--gold);
+            text-decoration: none;
+            display: block;
+            margin: 2rem 0;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .contact-phone-large:hover {
+            color: var(--text-light);
+            transform: scale(1.05);
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-detail {
+            padding: 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 10px;
+        }
+
+        .contact-detail-title {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-detail-info {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .free-badge {
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(102, 187, 106, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-surface);
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+            .price-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .price-amount {
+                text-align: left;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .logo-text h1 {
+                font-size: 1rem;
+            }
+
+            .logo-text p {
+                font-size: 0.75rem;
+            }
+
+            .header-phone {
+                font-size: 1.1rem;
+            }
+
+            .cta-header {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .header-contact {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .nav {
+                top: auto;
+                position: relative;
+                margin-top: 0;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav a {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+                font-size: 0.95rem;
+            }
+
+            .hero {
+                padding: 80px 1rem 50px;
+            }
+
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+
+            .hero-text .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .feature-item {
+                padding: 1rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 50px 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .section-title p {
+                font-size: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .service-price {
+                font-size: 1.3rem;
+            }
+
+            .price-row {
+                padding: 1.2rem 1rem;
+            }
+
+            .price-name,
+            .price-desc,
+            .price-amount {
+                font-size: 0.9rem;
+            }
+
+            .advantages-modern {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .advantage-modern {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+
+            .guarantees-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guarantee-item {
+                padding: 1.2rem;
+            }
+
+            .guarantee-text {
+                font-size: 1rem;
+            }
+
+            .alert {
+                padding: 1.5rem;
+            }
+
+            .alert h3 {
+                font-size: 1.1rem;
+            }
+
+            .alert ul {
+                font-size: 0.95rem;
+            }
+
+            .contact-hero {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .contact-hero h2 {
+                font-size: 2rem;
+            }
+
+            .contact-hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .contact-phone-large {
+                font-size: 2rem;
+            }
+
+            .contact-details {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+
+            .contact-detail {
+                padding: 1.2rem;
+            }
+
+            .free-badge {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0.8rem;
+            }
+
+            .logo-text h1 {
+                font-size: 0.9rem;
+            }
+
+            .header-phone {
+                font-size: 1rem;
+            }
+
+            .cta-header {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav a {
+                padding: 0.9rem;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 60px 1rem 40px;
+            }
+
+            .hero-text h2 {
+                font-size: 1.6rem;
+            }
+
+            .hero-text .subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-text p {
+                font-size: 0.95rem;
+            }
+
+            .feature-item {
+                padding: 1rem;
+            }
+
+            .feature-icon {
+                font-size: 2rem;
+            }
+
+            .feature-text h3 {
+                font-size: 1rem;
+            }
+
+            .feature-text p {
+                font-size: 0.85rem;
+            }
+
+            .section {
+                padding: 40px 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .service-card {
+                padding: 1.2rem;
+            }
+
+            .service-icon {
+                font-size: 2rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .service-price {
+                font-size: 1.2rem;
+            }
+
+            .price-row {
+                padding: 1rem;
+            }
+
+            .price-name {
+                font-size: 0.95rem;
+            }
+
+            .price-desc {
+                font-size: 0.85rem;
+            }
+
+            .price-amount {
+                font-size: 1rem;
+            }
+
+            .advantage-modern {
+                padding: 1.2rem;
+                font-size: 0.95rem;
+            }
+
+            .guarantee-item {
+                padding: 1rem;
+            }
+
+            .guarantee-icon {
+                font-size: 1.5rem;
+            }
+
+            .guarantee-text {
+                font-size: 0.95rem;
+            }
+
+            .alert {
+                padding: 1.2rem;
+            }
+
+            .alert h3 {
+                font-size: 1rem;
+            }
+
+            .alert p,
+            .alert li {
+                font-size: 0.9rem;
+            }
+
+            .contact-hero {
+                padding: 2rem 1rem;
+            }
+
+            .contact-hero h2 {
+                font-size: 1.6rem;
+            }
+
+            .contact-phone-large {
+                font-size: 1.8rem;
+                margin: 1.5rem 0;
+            }
+
+            .contact-detail-title {
+                font-size: 0.9rem;
+            }
+
+            .contact-detail-info {
+                font-size: 1rem;
+            }
+
+            .free-badge {
+                font-size: 0.9rem;
+                padding: 0.8rem 1.2rem;
+            }
+
+            footer p {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">ВС</div>
+                <div class="logo-text">
+                    <h1>Частный Детектив</h1>
+                    <p>Виктор Сергеевич</p>
+                </div>
+            </div>
+            <div class="header-contact">
+                <a href="tel:+79829412372" class="header-phone">+7 (982) 941-23-72</a>
+                <a href="#contacts" class="cta-header">Связаться</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <ul>
+                <li><a href="#hero">О детективе</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#prices">Цены</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#guarantees">Гарантии</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Профессиональное решение ваших проблем</h2>
+                <p class="subtitle">Конфиденциально. Эффективно. Законно.</p>
+                <p>Я — <strong>Виктор Сергеевич</strong>, частный детектив с многолетним опытом работы. Помогаю людям находить ответы на сложные вопросы и решать проблемы, требующие профессионального подхода.</p>
+                <p>Каждый случай уникален. Я гарантирую индивидуальный подход, полную конфиденциальность и предоставление только проверенной информации.</p>
+            </div>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-text">
+                        <h3>100% Конфиденциальность</h3>
+                        <p>Ваша проблема останется только между нами. Гарантирую полную анонимность.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">
+                        <h3>Оперативное начало работы</h3>
+                        <p>Приступаю к расследованию сразу после согласования деталей.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-text">
+                        <h3>Честность и прозрачность</h3>
+                        <p>Берусь только за выполнимые задачи. Никаких пустых обещаний.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Основные направления работы</h2>
+                <p>Решаю стандартные и нестандартные задачи клиентов</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💔</div>
+                    <h3>Выявление измены</h3>
+                    <p>Профессиональная проверка супруга на верность с фото и видео доказательствами. Деликатный подход, достоверный результат.</p>
+                    <div class="service-price">от 3 000 ₽/час</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Поиск людей</h3>
+                    <p>Розыск родственников, должников, пропавших подростков. Использую проверенные методы и доступ к базам данных.</p>
+                    <div class="service-price">от 15 000 ₽</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Досье на человека</h3>
+                    <p>Сбор полной информации из закрытых источников. Объективная характеристика для принятия важных решений.</p>
+                    <div class="service-price">от 15 000 ₽</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Информация по телефону</h3>
+                    <p>Детализация звонков, определение владельца номера, местоположение абонента.</p>
+                    <div class="service-price">10 000 ₽</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👁️</div>
+                    <h3>Наружное наблюдение</h3>
+                    <p>Скрытое наблюдение за объектом с фиксацией встреч, передвижений и действий. Подробный отчет.</p>
+                    <div class="service-price">от 3 000 ₽/час</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👨‍👩‍👧</div>
+                    <h3>Семейные проблемы</h3>
+                    <p>Комплексное решение семейных вопросов: проверка детей, контроль персонала, выяснение причин конфликтов.</p>
+                    <div class="service-price">от 30 000 ₽</div>
+                </div>
+            </div>
+
+            <div class="alert alert-danger" style="margin-top: 3rem;">
+                <h3>⚠️ Я НЕ предоставляю:</h3>
+                <p><strong>Взлом мессенджеров (WhatsApp, Viber, Telegram)</strong></p>
+                <p>Если кто-то обещает вам взломать переписку — это мошенники. Настоящие мессенджеры используют end-to-end шифрование, которое невозможно обойти. Не становитесь жертвой обмана.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Price List -->
+    <section id="prices" class="section section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Прайс-лист услуг</h2>
+                <p>Честные цены за качественную работу</p>
+            </div>
+
+            <div class="price-table-modern">
+                <div class="price-row price-row-header">
+                    <div>Услуга</div>
+                    <div>Описание</div>
+                    <div>Стоимость</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Выявление измены</div>
+                    <div class="price-desc">Проверка супруга на верность с предоставлением доказательств</div>
+                    <div class="price-amount">от 3 000 ₽/час</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Семейные проблемы</div>
+                    <div class="price-desc">Комплексное решение семейных вопросов и конфликтов</div>
+                    <div class="price-amount">от 30 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Поиск людей</div>
+                    <div class="price-desc">Розыск по ФИО, телефону, соцсетям. Предоставление контактов</div>
+                    <div class="price-amount">от 15 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Досье на человека</div>
+                    <div class="price-desc">Сбор информации из закрытых баз данных ведомств</div>
+                    <div class="price-amount">от 15 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Информация по телефону</div>
+                    <div class="price-desc">Детализация, владелец номера, местоположение</div>
+                    <div class="price-amount">10 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Наружное наблюдение</div>
+                    <div class="price-desc">Слежка с фото-видео фиксацией и подробным отчетом</div>
+                    <div class="price-amount">от 3 000 ₽/час</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Случайная встреча</div>
+                    <div class="price-desc">Организация контакта для знакомства или переговоров</div>
+                    <div class="price-amount">от 40 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Проверка детей</div>
+                    <div class="price-desc">Контроль круга общения, выявление вредных привычек</div>
+                    <div class="price-amount">от 3 000 ₽/час</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Информация о работе</div>
+                    <div class="price-desc">Место работы, должность, доход (официальное или фактическое)</div>
+                    <div class="price-amount">от 10 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Фото-видеосъемка</div>
+                    <div class="price-desc">Съемка в рамках расследования, высокое качество</div>
+                    <div class="price-amount">от 15 000 ₽</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Услуги адвоката</div>
+                    <div class="price-desc">Юридическая поддержка при необходимости</div>
+                    <div class="price-amount">договорная</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section id="advantages" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают меня</h2>
+                <p>Мои ключевые преимущества</p>
+            </div>
+
+            <div class="advantages-modern">
+                <div class="advantage-modern">🔒 Гарантирую полную конфиденциальность</div>
+                <div class="advantage-modern">📚 Большой опыт работы</div>
+                <div class="advantage-modern">✅ Только достоверная информация</div>
+                <div class="advantage-modern">⚡ Оперативное начало работы</div>
+                <div class="advantage-modern">🎯 Решаю сложные задачи</div>
+                <div class="advantage-modern">💪 Берусь за то, что другим не под силу</div>
+                <div class="advantage-modern">🤝 Всегда выполняю обязательства</div>
+            </div>
+
+            <div class="alert alert-warning" style="margin-top: 3rem;">
+                <h3>⚠️ Как не попасть к мошенникам</h3>
+                <p>На рынке детективных услуг много нечестных людей. Чтобы не стать жертвой обмана:</p>
+                <ul>
+                    <li>Не доверяйте тем, кто обещает "все что угодно"</li>
+                    <li>Остерегайтесь слишком низких цен</li>
+                    <li>Требуйте предъявления удостоверения и лицензии детектива</li>
+                    <li>Читайте отзывы на независимых платформах</li>
+                    <li>Начните с небольшого заказа для проверки</li>
+                    <li>Помните: детектив — не маг и не "решала"</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantees -->
+    <section id="guarantees" class="section section-alt">
+        <div class="container">
+            <div class="section-title">
+                <h2>Мои гарантии</h2>
+                <p>На чем основано доверие клиентов</p>
+            </div>
+
+            <div class="guarantees-grid">
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Профессионализм в каждом деле</div>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Абсолютная конфиденциальность</div>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Серьезный аналитический подход</div>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Оперативное реагирование</div>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Добросовестное выполнение работы</div>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Достоверность информации</div>
+                </div>
+                <div class="guarantee-item">
+                    <div class="guarantee-icon">✓</div>
+                    <div class="guarantee-text">Соблюдение этических норм</div>
+                </div>
+            </div>
+
+            <div class="alert alert-success" style="margin-top: 3rem;">
+                <h3>💎 Моя философия работы</h3>
+                <p><strong>Я беру только те заказы, которые реально могу выполнить.</strong></p>
+                <p>Если по каким-то причинам не удается выполнить поручение — возвращаю предоплату. Без отговорок про потраченное время и бензин. Я дорожу репутацией и беру деньги только за результат.</p>
+                <p>Если вас уже обманул недобросовестный "детектив" — приходите ко мне. Я восстановлю вашу веру в профессионализм и порядочность.</p>
+                <p style="text-align: center; font-size: 1.2rem; margin-top: 1.5rem;"><strong>В любой ситуации я отстаиваю интересы своих клиентов!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <div class="contact-hero">
+                <h2>Свяжитесь со мной</h2>
+                <p class="subtitle">Частный детектив Виктор Сергеевич</p>
+
+                <a href="tel:+79829412372" class="contact-phone-large">+7 (982) 941-23-72</a>
+
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <div class="contact-detail-title">⏰ Время работы</div>
+                        <div class="contact-detail-info">9:00 — 22:00<br>Ежедневно</div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-title">📍 Город</div>
+                        <div class="contact-detail-info">Тюмень</div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-title">💬 Связь</div>
+                        <div class="contact-detail-info">Звонок, WhatsApp, Telegram</div>
+                    </div>
+                </div>
+
+                <div class="free-badge">
+                    🎁 Консультация и выезд — БЕСПЛАТНО
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p><strong>Частный детектив Виктор Сергеевич</strong> | Тюмень</p>
+            <p style="margin-top: 1rem;">Все услуги оказываются в соответствии с законодательством РФ</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">&copy; 2024 Конфиденциальность гарантирована</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 140;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .advantage-modern, .guarantee-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.style.color = 'var(--text-muted)';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--gold)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

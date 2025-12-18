@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агентство Частный детектив - Виктор Сергеевич | Тюмень</title>
+    <meta name="description" content="Частный детектив в Тюмени. Выявление измены, поиск людей, досье на человека. Гарантируем конфиденциальность. Опыт работы. Звоните: +7 (982) 941-23-72">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #d4af37;
+            --text-color: #e8e8e8;
+            --text-dark: #333;
+            --bg-light: #f5f5f5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-color);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--text-color);
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            color: #ffffff;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ffffff;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #c9a132;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even):not(.hero) {
+            background: var(--bg-light);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* Advantages */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .advantage-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Popular Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+
+        .service-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .price-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .price-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .price-card p {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        /* Warning Section */
+        .warning-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            border-left: 5px solid #ff9800;
+            padding: 2rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .warning-box h3 {
+            color: #e65100;
+            margin-bottom: 1rem;
+        }
+
+        .warning-box ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .warning-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Guarantees */
+        .guarantees-list {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .guarantees-list ul {
+            list-style: none;
+        }
+
+        .guarantees-list li {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .guarantees-list li:last-child {
+            border-bottom: none;
+        }
+
+        .guarantees-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* FAQ / Reviews */
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .faq-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact */
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-item {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-item strong {
+            color: var(--accent-color);
+        }
+
+        .phone-number {
+            font-size: 2rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin: 2rem 0;
+            display: block;
+            text-decoration: none;
+        }
+
+        .phone-number:hover {
+            color: var(--primary-color);
+        }
+
+        /* Not Provided */
+        .not-provided {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left: 5px solid #f44336;
+            padding: 2rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .not-provided h3 {
+            color: #c62828;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                margin-top: 1rem;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 0.8rem;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+                font-size: 1rem;
+            }
+
+            .hero {
+                padding: 120px 1rem 60px;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+
+            .services-grid,
+            .advantages-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-card,
+            .advantage-card,
+            .price-card {
+                padding: 1.5rem;
+            }
+
+            .price {
+                font-size: 1.5rem;
+            }
+
+            .contact-info {
+                padding: 2rem 1.5rem;
+            }
+
+            .phone-number {
+                font-size: 1.5rem;
+            }
+
+            .warning-box,
+            .not-provided,
+            .guarantees-list {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero h2 {
+                font-size: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                font-size: 1rem;
+                padding: 0.9rem;
+            }
+
+            .phone-number {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Smooth scroll offset for fixed header */
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Частный Детектив</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#pricing">Цены</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#guarantees">Гарантии</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Агентство "Частный детектив"</h1>
+            <h2>Виктор Сергеевич</h2>
+            <p>Добро пожаловать в "Агентство Частный детектив"!<br>
+            Меня зовут Виктор Сергеевич, я частный детектив и руководитель агентства.</p>
+            <p>В жизни иногда возникают проблемы, решение которых своими силами не представляется возможным. Помочь разобраться в ситуации, сложившейся не лучшим образом, может только профессионал, обладающий определенным опытом и возможностями.</p>
+            <p>Наше детективное агентство специализируется на решении различных проблем заказчиков и предоставлении информационных услуг. Обратиться к нам вы можете не раздумывая, относится ли ваша проблема к сфере деятельности частного детектива и входит ли она в перечень услуг детективного агентства.</p>
+            <div class="cta-buttons">
+                <a href="tel:+79829412372" class="btn btn-primary">Позвонить сейчас</a>
+                <a href="#services" class="btn btn-secondary">Наши услуги</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>О нашем агентстве</h2>
+            <div style="max-width: 900px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+                <p style="margin-bottom: 1.5rem;">Мы решаем как стандартные (в основном, это поиск людей и семейные вопросы), так и проблемы индивидуального нестандартного характера.</p>
+
+                <p style="margin-bottom: 1.5rem;"><strong>Частный детектив - это специалист, обращение к которому предполагает конфиденциальность информации!</strong> Ваши друзья, знакомые, коллеги по работе не узнают о ваших неурядицах, что позволит вам сохранить репутацию и доброе имя!</p>
+
+                <p style="text-align: center; font-size: 1.2rem; color: var(--accent-color); margin-top: 2rem;">Получить консультацию и заказать услуги вы можете, связавшись с нами любым удобным для вас способом.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Services -->
+    <section id="services" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>Популярные запросы на услуги частного детектива</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>ПОИСК ЧЕЛОВЕКА</h3>
+                    <p>Поиск родственников, с которыми утрачена связь; супругов, укрывающих совместных детей; должников, не выходящих на связь; подростков, сбежавших из дома; друзей, знакомых для возобновления или налаживания контактов.</p>
+                </div>
+                <div class="service-card">
+                    <h3>ВЫЯВЛЕНИЕ ИЗМЕНЫ</h3>
+                    <p>Проследить за мужем, проследить за женой - выявить факт наличия измены.</p>
+                </div>
+                <div class="service-card">
+                    <h3>ИНФОРМАЦИЯ ПО НОМЕРУ ТЕЛЕФОНА</h3>
+                    <p>Детализация звонков, детализация с базовыми станциями, местоположение по номеру телефона.</p>
+                </div>
+                <div class="service-card">
+                    <h3>ДОСЬЕ НА ЧЕЛОВЕКА</h3>
+                    <p>Информация из закрытых источников, позволяющая дать объективную характеристику проверяемому.</p>
+                </div>
+                <div class="service-card">
+                    <h3>НАРУЖНОЕ НАБЛЮДЕНИЕ</h3>
+                    <p>Наблюдение за объектом (проследить за человеком) с целью получения фактов встреч, передвижений, взаимоотношений.</p>
+                </div>
+            </div>
+
+            <div class="not-provided">
+                <h3>Детективное агентство НЕ предоставляет:</h3>
+                <p><strong>РАСПЕЧАТКУ СООБЩЕНИЙ WhatsApp, Viber И ПРОЧИХ МЕССЕНДЖЕРОВ</strong></p>
+                <p>Если вы увидели предложения о взломе мессенджеров, скорее всего это обман! Поразмыслите логически: чего бы стоил этот мессенджер и все его заверения о шифровании, если бы ваша переписка раздавалась направо и налево.</p>
+            </div>
+
+            <p style="text-align: center; font-size: 1.3rem; color: var(--primary-color); margin-top: 3rem; font-weight: bold;">Всегда рады оказать Вам помощь в решении проблем личного и делового характера!</p>
+        </div>
+    </section>
+
+    <!-- All Services for Private Clients -->
+    <section id="all-services">
+        <div class="container">
+            <h2>Услуги частным лицам</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Выявление измены</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Семейные проблемы</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Досье на человека</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Информация по номеру телефона</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Проверка по базам данных</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Наружное наблюдение</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Организация случайной встречи</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Выявление контактов</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Проверка детей</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Проверка образа жизни</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Информация по номеру автомобиля</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Информация о месте работы</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Паспортные данные, регистрация</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Информация о ж/д поездках, авиаперелетах</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Проверка на судимость</h3>
+                </div>
+                <div class="service-card">
+                    <h3>Фото-видеосъемка</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>Услуги и цены</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; color: var(--primary-color);">Наш приоритет - качественно предоставленная услуга, за разумное вознаграждение!</p>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>ВЫЯВЛЕНИЕ ИЗМЕНЫ</h3>
+                    <p>Выявим факт измены мужа, жены. Наше детективное агентство в короткие сроки проведет проверку на измену с предоставлением фото-видеоматериалов. Заказав услугу у нас, Вы гарантированно получите объективный результат!</p>
+                    <div class="price">от 3 000 ₽/час</div>
+                </div>
+                <div class="price-card">
+                    <h3>СЕМЕЙНЫЕ ПРОБЛЕМЫ</h3>
+                    <p>Поможем решить проблемы в семье, связанные с неверностью, поведением детей, поведением персонала и другие. Выявим причину, проведем расследование, предоставим всю нужную информацию.</p>
+                    <div class="price">от 30 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>ПОИСК ЛЮДЕЙ</h3>
+                    <p>Сыщики агентства найдут человека по фамилии, имени, отчеству, номеру телефона, странице в соц. сети и т.п. Предоставим информацию о местонахождении, контакты, место жительства, регистрации. Всегда предоставляйте максимум исходной информации - это облегчит поиск.</p>
+                    <div class="price">от 15 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>ДОСЬЕ НА ЧЕЛОВЕКА</h3>
+                    <p>Услуга частного детектива по сбору досье - это предоставление информации из баз данных нескольких ведомств, различной степени актуальности. Такие сведения дают объективную оценку проверяемому, как за прошедший период, так и на сегодняшний день.</p>
+                    <div class="price">от 15 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>ИНФОРМАЦИЯ ПО НОМЕРУ ТЕЛЕФОНА</h3>
+                    <p>Предоставить информацию по номеру телефона может только детективное агентство. Выясним кому принадлежит номер, сделаем детализацию звонков, определим местоположение работающего телефона, найдем номер по ФИО.</p>
+                    <div class="price">10 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>НАРУЖНОЕ НАБЛЮДЕНИЕ</h3>
+                    <p>Установим слежку за человеком или другим объектом, с целью выявления угроз, негативных факторов, встреч, мест пребывания. Предоставим отчет с фиксацией всех важных моментов наблюдения, в том числе - измены. Проводим анализ, даем оценку действиям.</p>
+                    <div class="price">от 3 000 ₽/час</div>
+                </div>
+                <div class="price-card">
+                    <h3>ОРГАНИЗАЦИЯ СЛУЧАЙНОЙ ВСТРЕЧИ</h3>
+                    <p>Организуем случайную встречу в целях знакомства, возобновления отношений, истребования исполнения обязательств, налаживания деловых контактов и т.п. Гарантируем профессиональный подход, короткие сроки, конфиденциальность.</p>
+                    <div class="price">от 40 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>ПРОВЕРКА ДЕТЕЙ</h3>
+                    <p>Определим круг общения ребенка, проверим на предмет употребления наркотиков, наличие вредных привычек. Сотрудники агентства установят наблюдение за ребенком, отследят все его встречи, передвижения, поведение, предоставят видеоотчет.</p>
+                    <div class="price">от 3 000 ₽/час</div>
+                </div>
+                <div class="price-card">
+                    <h3>ИНФОРМАЦИЯ О МЕСТЕ РАБОТЫ</h3>
+                    <p>Предоставим данные об официальном месте работы с указанием организации, должности и доходов. Неофициальное место работы детектив установит методом наблюдения с фото-видеофиксацией.</p>
+                    <div class="price">от 10 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>ФОТО-ВИДЕОСЪЕМКА</h3>
+                    <p>Проведем фото и видеосъемку различных объектов в рамках заказа клиента. Предоставим файлы в хорошем качестве с указанием места и времени происходящего события.</p>
+                    <div class="price">от 15 000 ₽</div>
+                </div>
+                <div class="price-card">
+                    <h3>УСЛУГИ АДВОКАТА</h3>
+                    <p>Если для решения проблемы, детективных услуг вам оказалось недостаточно, вы можете воспользоваться услугами адвоката. Обращение к адвокату расширит ваши возможности в юридической плоскости.</p>
+                    <div class="price">договорная</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section id="advantages">
+        <div class="container">
+            <h2>Преимущества "Агентства Частный детектив"</h2>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <h3>ГАРАНТИРУЕМ ПОЛНУЮ КОНФИДЕНЦИАЛЬНОСТЬ!!!</h3>
+                </div>
+                <div class="advantage-card">
+                    <h3>У НАС БОЛЬШОЙ ОПЫТ РАБОТЫ</h3>
+                </div>
+                <div class="advantage-card">
+                    <h3>ПРЕДОСТАВЛЯЕМ ТОЛЬКО ДОСТОВЕРНУЮ И ПРОВЕРЕННУЮ ИНФОРМАЦИЮ!</h3>
+                </div>
+                <div class="advantage-card">
+                    <h3>ОПЕРАТИВНО ПРИСТУПАЕМ К ВЫПОЛНЕНИЮ ЗАКАЗА!</h3>
+                </div>
+                <div class="advantage-card">
+                    <h3>ЭФФЕКТИВНО РЕШАЕМ ДАЖЕ САМЫЕ СЛОЖНЫЕ И НЕСТАНДАРТНЫЕ ПРОБЛЕМЫ!</h3>
+                </div>
+                <div class="advantage-card">
+                    <h3>БЕРЕМСЯ ЗА РАБОТУ, КОТОРАЯ ДРУГИМ НЕ ПОД СИЛУ!</h3>
+                </div>
+                <div class="advantage-card">
+                    <h3>ВСЕГДА ВЫПОЛНЯЕМ ВЗЯТЫЕ ОБЯЗАТЕЛЬСТВА!!!</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warning Section -->
+    <section id="warning" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>Будьте бдительны выбирая детективное агентство!</h2>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">Сегодня на рынке услуг частного детектива есть недобросовестные агентства, "попасть на удочку" которых, легко доверчивому клиенту. Парадокс в том, что обманывая заказчика, лжедетективы получают большую прибыль, нежели детективы, добросовестно выполняющие свои обязательства, так как у них нет расходов на выполнение заказа.</p>
+
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.8;">Главная задача таких деятелей - взять с Вас предоплату; далее, в лучшем случае, Вам будут рассказывать, что работа ведется, а в худшем - просто сбрасывать звонки или отключать телефон. Так они будут тянуть время, пока Вы не потеряете интерес к происходящему.</p>
+
+                <div class="warning-box">
+                    <h3>Чтобы избежать такой ситуации соблюдайте несколько несложных правил:</h3>
+                    <ul>
+                        <li>Не нанимайте детектива, который "может все"</li>
+                        <li>Не выбирайте агентство, предлагающее самые низкие цены</li>
+                        <li>Запомните: детектив - это не маклер и не "решальщик", у него есть перечень предоставляемых услуг</li>
+                        <li>Почитайте отзывы в интернете на независимых сайтах</li>
+                        <li>Не стоит надеяться только на то, что если Вы пришли в офис и заключили договор, Вас не обманут</li>
+                        <li>Попросите предъявить удостоверение и лицензию частного детектива, они должны быть оформлены на физическое лицо</li>
+                        <li>Прежде чем отдать детективу внушительную сумму, закажите сначала недорогую услугу, чтобы оценить его работу</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantees -->
+    <section id="guarantees">
+        <div class="container">
+            <h2>Гарантии</h2>
+            <div class="guarantees-list">
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; text-align: center;"><strong>Наше детективное агентство гарантирует:</strong></p>
+                <ul>
+                    <li>Профессионализм</li>
+                    <li>Абсолютную конфиденциальность</li>
+                    <li>Серьезный и аналитический подход</li>
+                    <li>Оперативность</li>
+                    <li>Добросовестность при выполнении заказа</li>
+                    <li>Достоверность предоставляемой информации</li>
+                    <li>Соблюдение морально-этических норм</li>
+                </ul>
+            </div>
+
+            <div style="max-width: 900px; margin: 3rem auto; font-size: 1.1rem; line-height: 1.8;">
+                <p style="margin-bottom: 1.5rem;"><strong>Мы берем только те заказы, которые реально можем выполнить и предоставить Вам результат!</strong> Если по каким-то причинам нам не удается выполнить Ваше поручение, мы возвращаем Вам предоплату и не говорим, что вот мы ездили, потратили свое время, сожгли бензин и т.п.</p>
+
+                <p style="margin-bottom: 1.5rem;">Мы дорожим своей безупречной репутацией, поэтому берем вознаграждение только за качественно предоставленную услугу.</p>
+
+                <p style="margin-bottom: 1.5rem;">Если ранее Вы уже обращались к детективу и Ваше сотрудничество с ним не привело ни к чему хорошему (эти случаи мне известны по жалобам моих клиентов), Вы можете обратиться в мое агентство и получить добросовестное отношение к работе и порядочное отношение к заказчику.</p>
+
+                <p style="text-align: center; font-size: 1.3rem; color: var(--accent-color); margin-top: 2rem;"><strong>В любой ситуации я отстаиваю интересы своих клиентов!</strong></p>
+
+                <p style="text-align: center; font-size: 1.3rem; color: var(--primary-color); margin-top: 1rem;"><strong>Всегда рад возможности помочь Вам в решении проблем!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacts" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contact-info">
+                <h3>Частный детектив Виктор Сергеевич</h3>
+
+                <div class="contact-item">
+                    <p>Вы можете позвонить мне с 9:00 до 22:00<br>в любой день недели, включая субботу и воскресенье</p>
+                </div>
+
+                <a href="tel:+79829412372" class="phone-number">+7 (982) 941-23-72</a>
+
+                <div class="contact-item">
+                    <strong>Адрес:</strong> г. Тюмень
+                </div>
+
+                <div class="contact-item" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 1.5rem; border-radius: 5px; margin-top: 2rem;">
+                    <strong style="font-size: 1.3rem; color: #2e7d32;">Выезд к клиенту и консультация бесплатно!</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Агентство "Частный детектив" - Виктор Сергеевич | Тюмень</p>
+            <p style="margin-top: 1rem;">Все услуги оказываются в рамках действующего законодательства РФ</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('navLinks');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Smooth scroll with offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active state to nav links on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .advantage-card, .price-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
